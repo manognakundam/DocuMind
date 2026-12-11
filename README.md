@@ -62,8 +62,9 @@ DocuMind/
 │   ├── data/
 │   ├── package.json
 │   └── ...
-│
+│── AI_USAGE.md
 └── README.md
+
 ```
 
 ## Prerequisites
@@ -193,6 +194,53 @@ The language model generates responses based on retrieved document context. AI-g
 - **Category:** AI / Full-Stack Development
 - **Core Concept:** Retrieval-Augmented Generation (RAG)
 
+# Technical Decisions and Trade-offs
+
+## 1. Technical Decisions
+
+- **Next.js and TypeScript:** Chosen to build a structured, type-safe frontend.
+- **Express.js:** Used to handle backend APIs, authentication, document uploads and chat requests.
+- **SQLite:** Selected because it is lightweight, simple to configure and suitable for this project's scope.
+- **Ollama:** Allows language and embedding models to run locally without depending on a paid external AI API.
+- **Retrieval-Augmented Generation (RAG):** Selected to make answers depend on relevant uploaded document content rather than only the model's general knowledge.
+
+## 2. Trade-offs
+
+- Local AI models offer greater control over data and avoid external model API costs, but require local computing resources and may respond more slowly.
+- SQLite simplifies database setup and management, but may not be the best choice for a large-scale application with many concurrent users.
+- Supporting PDF files keeps the initial implementation focused, but limits the types of documents users can upload.
+- Chunk-based retrieval helps locate relevant information, but the quality of answers depends on text extraction, chunking and retrieval accuracy.
+
+## 3. What I Chose Not to Build
+
+The project focuses on demonstrating the core document question-answering workflow. The following features were left out of the initial scope:
+
+- DOCX and other document format support.
+- OCR for scanned PDFs.
+- Advanced extraction of complex PDF tables and layouts.
+- Cloud-based AI model hosting.
+- Real-time streaming responses.
+- Large-scale distributed document storage.
+
+These features were excluded to prioritize the core RAG workflow, document management and user interaction within the available development time.
+
+## 4. Biggest Product Risks
+
+1. **Incorrect AI answers:** The language model may generate inaccurate information or responses that are not fully supported by retrieved context.
+2. **PDF extraction quality:** Tables, scanned pages and complex layouts may not be extracted accurately.
+3. **Retrieval accuracy:** Relevant information may not always be retrieved, leading to incomplete answers.
+4. **Data privacy:** Incorrect access control could expose one user's documents to another user. User isolation needs dedicated testing.
+5. **Performance:** Local language and embedding models may require significant memory and processing resources.
+6. **Production readiness:** Additional security measures, monitoring, backups and scalable infrastructure would be needed before production deployment.
+
+## 5. Future Improvements
+
+- Improve document retrieval and answer evaluation.
+- Add support for scanned PDFs and additional file formats.
+- Improve table extraction.
+- Introduce scalable database and storage solutions.
+- Strengthen authentication and document access controls.
+- Deploy the application using production-ready infrastructure.
 ---
 
 **DocuMind – Making your documents conversational.**
