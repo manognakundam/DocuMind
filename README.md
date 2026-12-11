@@ -63,7 +63,6 @@ DocuMind/
 │   ├── package.json
 │   └── ...
 │
-├── .gitignore
 └── README.md
 ```
 
